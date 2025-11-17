@@ -357,7 +357,7 @@
         function checkPassword() {
             const passwordInput = document.getElementById('passwordInput');
             const passwordError = document.getElementById('passwordError');
-            if (passwordInput.value.toLowerCase() === 'December 19, 2024') { hideScreen(passwordScreen); showScreen(goodluckScreen); }
+            if (passwordInput.value.toLowerCase() === '121924') { hideScreen(passwordScreen); showScreen(goodluckScreen); }
             else { passwordError.style.display = 'block'; passwordInput.value = ''; }
         }
         function startQuiz() { hideScreen(goodluckScreen); showScreen(quizScreen); loadQuestion(); }
@@ -467,3 +467,4 @@
 
 
 </html>
+
