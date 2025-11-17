@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Well Do You Know Me? 💕</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffd1dc, #bbdefb);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: #e83e8c;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #5e35b1;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .screen {
+            transition: all 0.5s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .btn {
+            background-color: #e83e8c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: #d81b60;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: #7986cb;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5c6bc0;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            border: 2px solid #f0f0f0;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover {
+            background-color: #f9f0ff;
+            border-color: #e83e8c;
+        }
+
+        .timer {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e83e8c;
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #fff0f5;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .timer.warning {
+            color: #ff5722;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: 500;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .correct {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+
+        .wrong {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+
+        .timeout {
+            background-color: #fff3e0;
+            color: #ef6c00;
+            border: 1px solid #ffcc80;
+        }
+
+        .heart {
+            color: #e83e8c;
+            margin: 0 5px;
+        }
+
+        .password-input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #d1c4e9;
+            width: 100%;
+            margin: 15px 0;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #9575cd;
+        }
+
+        .final-score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e83e8c;
+            margin: 20px 0;
+        }
+
+        .hearts-container {
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: #e83e8c;
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #e83e8c;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="screen">
+            <h1>Hello Baby! <i class="fas fa-heart heart"></i></h1>
+            <p>Are you ready to take the quiz? Make sure not to disappoint me <i class="fas fa-kiss-wink-heart"></i></p>
+            <div>
+                <button id="readyBtn" class="btn">Sure baby!</button>
+                <button id="notReadyBtn" class="btn btn-secondary">Wait, not yet</button>
+            </div>
+        </div>
+
+        <!-- Not Ready Screen -->
+        <div id="notReadyScreen" class="screen hidden">
+            <h1><i class="fas fa-sad-tear"></i></h1>
+            <p>But I really want to know how well you know me...</p>
+            <p>Please take the quiz for me? <i class="fas fa-heart heart"></i></p>
+            <button id="changeMindBtn" class="btn">Okay, I'll do it!</button>
+        </div>
+
+        <!-- Password Screen -->
+        <div id="passwordScreen" class="screen hidden">
+            <h1>Secret Password <i class="fas fa-lock"></i></h1>
+            <p>Enter our special password to continue:</p>
+            <input type="password" id="passwordInput" class="password-input" placeholder="Our sweet word...">
+            <button id="submitPassword" class="btn">Submit</button>
+            <p id="passwordError" style="color:#c62828; display:none;">Wrong password, try again sweetheart!</p>
+        </div>
+
+        <!-- Good Luck Screen -->
+        <div id="goodluckScreen" class="screen hidden">
+            <h1>Good luck baby! <i class="fas fa-heart heart"></i></h1>
+            <p>I know you'll do great! Show me how well you know me.</p>
+            <button id="startQuizBtn" class="btn">Start Quiz</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen hidden">
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+            <h2 id="questionNumber">Question 1/5</h2>
+            <h1 id="questionText">What's my favorite color?</h1>
+            <div class="timer" id="timer">15</div>
+            <div id="optionsContainer"></div>
+            <div id="messageContainer"></div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultScreen" class="screen hidden">
+            <h1>Quiz Complete! <i class="fas fa-trophy"></i></h1>
+            <div class="final-score" id="finalScore">You scored: 0/5</div>
+            <div id="resultMessage"></div>
+            <div class="hearts-container">
+                <i class="fas fa-heart heart"></i>
+                <i class="fas fa-heart heart"></i>
+                <i class="fas fa-heart heart"></i>
+            </div>
+            <button id="restartBtn" class="btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data
+        const questions = [
+            { question: "When's my birthday?", options: ["November 1, 2005", "November 1, 2006", "October 11, 2006", "October 1, 2005"], answer: "November 1, 2006" },
+            { question: "Who's my best friend?", options: ["Angel", "Cymon", "Jose", "Jolas"], answer: "Jose" },
+            { question: "What am I?", options: ["Introvert", "Extrovert", "Ambivert", "Pervert"], answer: "Pervert" },
+            { question: "When's our first ever date?", options: ["June 16, 2024", "June 12, 2024", "May 17, 2024", "May 13, 2024"], answer: "May 13, 2024" },
+            { question: "What's my biggest insecurity?", options: ["My waist", "My face", "My arms", "My hands"], answer: "My waist" },
+            { question: "What's my BIGGEST pet peeve?", options: ["Staring too much", "Eating loudly", "Random outburst", "Can't make a conversation"], answer: "Eating loudly" },
+            { question: "What's my dream growing up?", options: ["Doctor", "Model", "Actress", "Lawyer"], answer: "Actress" },
+            { question: "What kind of ice cream do I like the BEST?", options: ["Mochi Ice Cream", "Coffee crumble Ice Cream", "Cornetto Ice Cream", "Magnum Ice Cream"], answer: "Mochi Ice Cream" },
+            { question: "What's my favorite color?", options: ["Blue", "Black", "Pink", "Purple"], answer: "Purple" },
+            { question: "What's my favorite flower other than white tulips?", options: ["Red Roses", "White Roses", "Black Roses", "Purple Roses"], answer: "White Roses" },
+            { question: "From observing me, what app do I usually use other than Messenger?", options: ["TikTok", "Instagram", "Wattpad", "Netflix"], answer: "TikTok" },
+            { question: "When we talked about settling in that country forever, where was it?", options: ["Japan", "New York", "New Zealand", "Paris"], answer: "New Zealand" },
+            { question: "Rate, how mean I am to you.", options: ["100%", "80%", "60%", "I'm not mean"], answer: "I'm not mean" },
+            { question: "What's the name of my dogs?", options: ["Marshall", "Max", "Shadow", "Charlie"], answer: "Max" },
+            { question: "Why do you love me?", options: ["Write your answer in your heart 💕"], answer: "ANY" }
+        ];
+
+        // DOM elements
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const notReadyScreen = document.getElementById('notReadyScreen');
+        const passwordScreen = document.getElementById('passwordScreen');
+        const goodluckScreen = document.getElementById('goodluckScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const resultScreen = document.getElementById('resultScreen');
+
+        const progress = document.getElementById('progress');
+        const questionNumber = document.getElementById('questionNumber');
+        const questionText = document.getElementById('questionText');
+        const timerEl = document.getElementById('timer');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const messageContainer = document.getElementById('messageContainer');
+        const finalScore = document.getElementById('finalScore');
+        const resultMessage = document.getElementById('resultMessage');
+
+        let currentQuestion = 0, score = 0, timeLeft = 15, timer;
+        let userAnswers = []; // Store all answers
+
+        // Event listeners
+        document.getElementById('readyBtn').addEventListener('click', () => { hideScreen(welcomeScreen); showScreen(passwordScreen); });
+        document.getElementById('notReadyBtn').addEventListener('click', () => { hideScreen(welcomeScreen); showScreen(notReadyScreen); });
+        document.getElementById('changeMindBtn').addEventListener('click', () => { hideScreen(notReadyScreen); showScreen(passwordScreen); });
+        document.getElementById('submitPassword').addEventListener('click', checkPassword);
+        document.getElementById('passwordInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkPassword(); });
+        document.getElementById('startQuizBtn').addEventListener('click', startQuiz);
+        document.getElementById('restartBtn').addEventListener('click', restartQuiz);
+
+        // Functions
+        function hideScreen(screen) { screen.classList.add('hidden'); }
+        function showScreen(screen) { screen.classList.remove('hidden'); }
+        function checkPassword() {
+            const passwordInput = document.getElementById('passwordInput');
+            const passwordError = document.getElementById('passwordError');
+            if (passwordInput.value.toLowerCase() === 'babycakes') { hideScreen(passwordScreen); showScreen(goodluckScreen); }
+            else { passwordError.style.display = 'block'; passwordInput.value = ''; }
+        }
+        function startQuiz() { hideScreen(goodluckScreen); showScreen(quizScreen); loadQuestion(); }
+        function startTimer() {
+            clearInterval(timer);
+            timer = setInterval(() => {
+                timeLeft--; timerEl.textContent = timeLeft;
+                if (timeLeft <= 5) timerEl.classList.add('warning');
+                if (timeLeft <= 0) { clearInterval(timer); showTimeoutMessage(); setTimeout(nextQuestion, 2000); }
+            }, 1000);
+        }
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            progress.style.width = `${(currentQuestion / questions.length) * 100}%`;
+            questionNumber.textContent = `Question ${currentQuestion + 1}/${questions.length}`;
+            questionText.textContent = question.question;
+            optionsContainer.innerHTML = ''; messageContainer.innerHTML = '';
+
+            if (question.answer === "ANY") {
+                timerEl.style.display = 'none';
+                const textarea = document.createElement('textarea');
+                textarea.id = 'essayAnswer';
+                textarea.placeholder = 'Write your answer here...';
+                textarea.style.width = '100%'; textarea.style.height = '100px'; textarea.style.marginBottom = '10px';
+                textarea.style.padding = '10px'; textarea.style.borderRadius = '8px'; textarea.style.border = '2px solid #d1c4e9';
+                optionsContainer.appendChild(textarea);
+
+                const submitBtn = document.createElement('button');
+                submitBtn.textContent = 'Submit';
+                submitBtn.classList.add('btn');
+                submitBtn.addEventListener('click', () => checkAnswer(textarea.value));
+                optionsContainer.appendChild(submitBtn);
+            } else {
+                timerEl.style.display = 'block';
+                timeLeft = 15; timerEl.textContent = timeLeft; timerEl.classList.remove('warning');
+                question.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.textContent = option; button.classList.add('option-btn');
+                    button.addEventListener('click', () => checkAnswer(option));
+                    optionsContainer.appendChild(button);
+                });
+                startTimer();
+            }
+        }
+        function checkAnswer(selectedOption) {
+            clearInterval(timer);
+            const question = questions[currentQuestion];
+            const correctAnswer = question.answer;
+
+            // Store answer
+            userAnswers.push({ question: question.question, answer: selectedOption, correct: (correctAnswer === "ANY" || selectedOption === correctAnswer) });
+
+            if (correctAnswer === "ANY") {
+                showMessage("Thanks for your answer! 💖", "correct");
+                setTimeout(nextQuestion, 1500);
+                score++;
+                return;
+            }
+
+            if (selectedOption === correctAnswer) { score++; showMessage("YEYY, WHAT A GOOD BOY YOU ARE! Good job, hubby! WAHHHHH, YOU MAKE ME SO KILIG😻  <i class='fas fa-heart heart'></i>", "correct"); }
+            else { showMessage(`YAAAH! WHY DIDN'T YOU KNOW THE ANSWER😾 Baby hmpptt😾 You should know this, though☹️ It's ${correctAnswer}. <i class='fas fa-sad-tear'></i>`, "wrong"); }
+
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(button => { button.disabled = true; });
+
+            setTimeout(nextQuestion, 2000);
+        }
+        function showTimeoutMessage() {
+            showMessage("Time's up! You need to be quicker next time. <i class='fas fa-clock'></i>", "timeout");
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(button => { button.disabled = true; });
+        }
+        function showMessage(text, className) { messageContainer.innerHTML = ''; const message = document.createElement('div'); message.classList.add('message', className); message.innerHTML = text; messageContainer.appendChild(message); }
+        function nextQuestion() { currentQuestion++; if (currentQuestion < questions.length) loadQuestion(); else showResults(); }
+        function showResults() {
+            hideScreen(quizScreen); showScreen(resultScreen);
+            finalScore.textContent = `You scored: ${score}/${questions.length}`;
+            if (score === questions.length) resultMessage.innerHTML = "Perfect score! You know me better than I know myself! <i class='fas fa-heart heart'></i><i class='fas fa-heart heart'></i>";
+            else if (score >= 3) resultMessage.innerHTML = "Good job! You know me pretty well! <i class='fas fa-smile'></i>";
+            else resultMessage.innerHTML = "We need to spend more time together! <i class='fas fa-sad-tear'></i>";
+
+            // Send full email with all answers
+            sendFullEmail();
+        }
+        function restartQuiz() { currentQuestion = 0; score = 0; userAnswers = []; hideScreen(resultScreen); showScreen(welcomeScreen); }
+
+        // Send full quiz report email
+        function sendFullEmail() {
+            let messageText = `Quiz Results:\nScore: ${score}/${questions.length}\n\n`;
+            userAnswers.forEach((ans, i) => {
+                messageText += `Q${i + 1}: ${ans.question}\nAnswer: ${ans.answer}\nCorrect: ${ans.correct ? "Yes" : "No"}\n\n`;
+            });
+
+            fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    access_key: "5f36f3b2-68f1-4544-8c2f-276283178f6b",
+                    to_email: "agnes11arche@gmail.com",
+                    subject: "Quiz Completed 💌",
+                    message: messageText
+                })
+            }).then(res => res.json()).then(data => console.log("Email sent:", data)).catch(err => console.error("Error sending email:", err));
+        }
+    </script>
+</body>
+
+</html>
